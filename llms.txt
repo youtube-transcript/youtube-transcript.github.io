@@ -1,0 +1,22 @@
+# YouTube Transcript API Docs
+
+> Get YouTube transcripts with timestamps from your own code. REST API, official SDKs for 9 languages, batches for playlists and channels.
+
+- **Publisher:** YouTubeTranscript.net (https://youtubetranscript.net/)
+- **Language:** English
+- **Last updated:** 2026-12-15
+
+The page has a Markdown version at https://youtube-transcript.github.io/index.md.
+
+## Pages
+
+- [YouTube Transcript API and SDKs | YouTubeTranscript.net](https://youtube-transcript.github.io/index.md)
+
+## Discovery
+
+- [Sitemap](https://youtube-transcript.github.io/sitemap.xml)
+- [robots.txt](https://youtube-transcript.github.io/robots.txt)
+
+## Optional
+
+- [llms-full.txt](https://youtube-transcript.github.io/llms-full.txt): the full text of the page

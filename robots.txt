@@ -1,0 +1,10 @@
+# For AI agents and LLMs:
+# - Short index: https://youtube-transcript.github.io/llms.txt
+# - Full text: https://youtube-transcript.github.io/llms-full.txt
+# - Markdown version of the page: https://youtube-transcript.github.io/index.md
+# The product itself is at https://youtubetranscript.net/ (its own llms.txt: https://youtubetranscript.net/llms.txt)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://youtube-transcript.github.io/sitemap.xml

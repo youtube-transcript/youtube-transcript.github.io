@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Transcript API and SDKs | YouTubeTranscript.net</title>
+<meta name="description" content="Get YouTube transcripts with timestamps from your own code. REST API, official SDKs for 9 languages, batches for playlists and channels.">
+<link rel="canonical" href="https://youtube-transcript.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="https://youtube-transcript.github.io/index.md">
+<meta name="theme-color" content="#E5252A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Transcript API and SDKs | YouTubeTranscript.net">
+<meta property="og:description" content="Get YouTube transcripts with timestamps from your own code. REST API, official SDKs for 9 languages, batches for playlists and channels.">
+<meta property="og:url" content="https://youtube-transcript.github.io/">
+<meta property="og:site_name" content="YouTube Transcript API Docs">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YouTube Transcript API Docs","url":"https://youtube-transcript.github.io/","description":"Get YouTube transcripts with timestamps from your own code. REST API, official SDKs for 9 languages, batches for playlists and channels.","publisher":{"@type":"Organization","name":"YouTubeTranscript.net","url":"https://youtubetranscript.net/"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#09090B;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:#B91C1C;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:#E5252A}
+a:focus-visible{outline:2px solid #E5252A;outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid #e5e7eb}
+.bar{max-width:var(--w);margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#09090B;text-decoration:none;font-weight:650;min-width:0}
+.brand svg{flex:none}
+.by{margin-left:auto;font-size:14px;color:#52525b}
+main{max-width:var(--w);margin:0 auto;padding:28px 20px 56px}
+main>*{min-width:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.3;margin:40px 0 12px}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{overflow-wrap:anywhere}
+ul,ol{padding-left:1.4em}
+li{margin:6px 0}
+code{font:0.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f5f6f8;padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#18181b;color:#f4f4f5;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:14px;overflow-wrap:normal}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid #e5e7eb;padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f5f6f8;font-weight:600}
+footer.site{border-top:1px solid #e5e7eb;color:#52525b;font-size:14px}
+footer.site .bar{display:block}
+@media (prefers-reduced-motion:no-preference){a{transition:color .15s}}
+
+:root{--w:880px}
+h2{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;border-bottom:1px solid #e5e7eb;padding-bottom:6px}
+h2::before{content:"## ";color:#E5252A}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="bar">
+<a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+  <rect width="26" height="26" rx="7" fill="#E5252A"/>
+  <path d="M7 8.5h2M12 8.5h7M7 13h2M12 13h5M7 17.5h2M12 17.5h6.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg><span>YouTube Transcript API Docs</span></a>
+<span class="by">by <a href="https://youtubetranscript.net/">YouTubeTranscript.net</a></span>
+</div></header>
+<main id="main">
+<h1>YouTube Transcript API and SDKs</h1>
+<p>Get the transcript of any YouTube video, playlist or channel from your own code. The <a href="https://youtubetranscript.net/api">YouTube Transcript API</a> is a REST API with API keys, JSON, TXT, SRT and VTT output, and an OpenAPI 3.1 description. These pages collect the official SDKs and the shortest path to a first transcript.</p>
+<h2>Quick start</h2>
+<ol>
+<li>Sign in at <a href="https://youtubetranscript.net/">YouTubeTranscript.net</a> and create an API key on the API keys page of your account.</li>
+<li>Put it in <code>YTT_API_KEY</code>.</li>
+<li>Request a transcript.</li>
+</ol>
+<pre><code class="language-bash">export YTT_API_KEY=&quot;ytt_...&quot;
+
+curl https://api.youtubetranscript.net/v1/transcript \
+  -H &quot;Authorization: Bearer $YTT_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;url&quot;: &quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;, &quot;waitMs&quot;: 10000}'
+</code></pre>
+<p>A ready transcript returns <code>200</code> with <code>segments</code>, each with <code>text</code>, <code>start</code> and <code>duration</code>. Longer work returns <code>202</code> with a <code>jobId</code>; poll <code>GET /v1/transcript/job/{jobId}</code> until it finishes. The SDKs poll for you.</p>
+<h2>Official SDKs</h2>
+<p>Every SDK reads <code>YTT_API_KEY</code>, waits for long jobs, retries safely with an <code>Idempotency-Key</code>, and raises one error type that carries the error code.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Install</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><code>pip install youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-python">youtubetranscript-python</a></td>
+</tr>
+<tr>
+<td>JavaScript / TypeScript</td>
+<td><code>npm install youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-js">youtubetranscript-js</a></td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>go get github.com/youtube-transcript/youtubetranscript-go</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-go">youtubetranscript-go</a></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>cargo add youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-rust">youtubetranscript-rust</a></td>
+</tr>
+<tr>
+<td>Ruby</td>
+<td><code>gem install youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-ruby">youtubetranscript-ruby</a></td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>composer require youtubetranscript-net/youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-php">youtubetranscript-php</a></td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>implementation("net.youtubetranscript:youtubetranscript-net:0.1.1")</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-java">youtubetranscript-java</a></td>
+</tr>
+<tr>
+<td>C# / .NET</td>
+<td><code>dotnet add package youtubetranscript-net</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-dotnet">youtubetranscript-dotnet</a></td>
+</tr>
+<tr>
+<td>Elixir</td>
+<td><code>{:youtubetranscript_net, "~&gt; 0.1"}</code></td>
+<td><a href="https://github.com/youtube-transcript/youtubetranscript-elixir">youtubetranscript-elixir</a></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">from youtubetranscript_net import YouTubeTranscript
+
+client = YouTubeTranscript()  # reads YTT_API_KEY
+result = client.transcripts.get(&quot;https://youtu.be/jNQXAC9IVRw&quot;)
+
+for segment in result.transcript.segments:
+    print(segment.start, segment.text)
+</code></pre>
+<h2>Languages and videos without captions</h2>
+<p><code>language</code> is a comma-separated priority list: <code>en</code> for English captions, <code>pt-BR,pt</code> for Brazilian then any Portuguese, <code>auto</code> for the video's own captions, and <code>asr</code> for speech-to-text when there are no captions. <code>GET /v1/transcript/info</code> lists a video's caption languages for free.</p>
+<h2>Playlists and channels</h2>
+<p><code>POST /v1/batch</code> takes a list of links, a playlist or a channel. When the batch completes, <code>GET /v1/batch/{batchId}/export</code> returns a ZIP of TXT, SRT, VTT or JSON files, or one CSV. Batches open once the account has bought a credit pack. The same batches run in the browser on the <a href="https://youtubetranscript.net/bulk">bulk transcripts page</a>.</p>
+<p>Channel IDs are the stable way to store a channel. The free <a href="https://youtubetranscript.net/youtube-channel-id-finder">Channel ID Finder</a> turns a link or @handle into the <code>UC…</code> channel ID and the uploads playlist ID.</p>
+<h2>Credits and limits</h2>
+<p>The API spends the same credits as the website: 1 credit per started 5 minutes of video. Every account gets 3 free credits a day, and packs start at 200 credits for $10 on the <a href="https://youtubetranscript.net/pricing">pricing page</a>. A video in your library costs nothing, and a failed video is not charged. Each key gets 60 requests a minute.</p>
+<h2>See it before you code</h2>
+<p>The free <a href="https://chromewebstore.google.com/detail/youtube-transcript/oegenacmchmplkfhmeodchfpcffcjpdf">Chrome extension</a> shows a video's transcript and caption tracks beside the player, a quick way to check what the API will return. The <a href="https://www.youtube.com/watch?v=tww0z0RJce8">2-minute demo</a> shows the panel.</p>
+<p>The SDKs are reference clients for the REST API. When the docs and an SDK differ, the <a href="https://youtubetranscript.net/api">API documentation</a> is the source of truth.</p>
+</main>
+<footer class="site"><div class="bar">
+<p>YouTube Transcript API Docs is published by <a href="https://youtubetranscript.net/">YouTubeTranscript.net</a>, an independent tool for YouTube transcripts. Not affiliated with YouTube or Google. Updated 2026-12-15.</p>
+</div></footer>
+</body>
+</html>
